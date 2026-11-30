@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasser Yahya — Netcentric Computing & Full-Stack Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0a0a0a',
+                        surface: '#121212',
+                        hairline: '#222222',
+                        hairlineHover: '#383838',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Editorial Hollow Outlined Hero Typography */
+        .hero-outline-text {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            line-height: 0.9;
+            color: transparent;
+            -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.16);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        html:not(.dark) .hero-outline-text {
+            -webkit-text-stroke: 1.25px rgba(10, 10, 10, 0.14);
+        }
+
+        /* Subtle radial ambient studio spotlight behind portrait */
+        .portrait-glow {
+            background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.055) 0%, rgba(10, 10, 10, 0) 68%);
+        }
+
+        html:not(.dark) .portrait-glow {
+            background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.04) 0%, rgba(250, 250, 250, 0) 68%);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+    </style>
+</head>
+<body class="bg-[#fafafa] text-[#0a0a0a] dark:bg-obsidian dark:text-white font-sans antialiased transition-colors duration-300 selection:bg-white selection:text-black dark:selection:bg-white dark:selection:text-black overflow-x-hidden">
+
+    <!-- Top Floating Pill Navigation Bar -->
+    <header class="fixed top-5 inset-x-0 z-50 px-4 sm:px-6 flex justify-center pointer-events-none">
+        <div class="pointer-events-auto w-full max-w-5xl h-14 px-3 sm:px-4 rounded-2xl bg-white/85 dark:bg-[#111111]/85 backdrop-blur-xl border border-zinc-200 dark:border-[#242424] shadow-[0_8px_32px_rgba(0,0,0,0.45)] flex items-center justify-between gap-4">
+            
+            <!-- Left: White Rounded Monogram + Uppercase Name -->
+            <a href="#top" class="flex items-center gap-3 group shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-[#0a0a0a] text-white dark:bg-white dark:text-[#0a0a0a] flex items-center justify-center font-display font-bold text-base tracking-tighter shadow-sm group-hover:scale-105 transition-transform">
+                    y.
+                </span>
+                <span class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-zinc-900 dark:text-zinc-100">
+                    YASSER YAHYA
+                </span>
+            </a>
+
+            <!-- Center: Editorial Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-[13px] font-normal text-zinc-500 dark:text-zinc-400">
+                <a href="#work" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Work</a>
+                <a href="#skills" class="hover:text-zinc-950 dark:hover:text-white transition-colors">What I can do</a>
+                <a href="#about" class="hover:text-zinc-950 dark:hover:text-white transition-colors">About</a>
+                <a href="#awards" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Awards</a>
+                <a href="#experience" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Experience</a>
+            </nav>
+
+            <!-- Right: Theme Toggle + Outlined Pill CTA -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button id="themeToggle" aria-label="Toggle theme" class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors">
+                    <!-- Sun icon (visible in dark mode) -->
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+                    </svg>
+                    <!-- Moon icon (visible in light mode) -->
+                    <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+                </button>
+
+                <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-zinc-300 dark:border-[#2e2e2e] bg-transparent hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-black text-xs font-medium text-zinc-900 dark:text-zinc-100 transition-all">
+                    <span>Let's talk</span>
+                    <span class="text-[11px] leading-none">↗</span>
+                </a>
+
+                <!-- Mobile Menu Trigger -->
+                <button id="mobileNavBtn" aria-label="Open menu" class="md:hidden w-9 h-9 rounded-xl border border-zinc-200 dark:border-[#242424] flex items-center justify-center text-zinc-600 dark:text-zinc-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="fixed inset-x-4 top-22 z-40 hidden md:hidden rounded-2xl bg-white/95 dark:bg-[#121212]/95 backdrop-blur-xl border border-zinc-200 dark:border-[#262626] p-4 shadow-2xl">
+        <nav class="flex flex-col space-y-1 text-sm text-zinc-700 dark:text-zinc-300">
+            <a href="#work" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">Work</a>
+            <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">What I can do</a>
+            <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">About</a>
+            <a href="#awards" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">Awards</a>
+            <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">Experience</a>
+            <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5">Let's talk ↗</a>
+        </nav>
+    </div>
+
+    <!-- EDITORIAL HERO SECTION (Exact Reference Architecture) -->
+    <section id="top" class="relative min-h-screen w-full max-w-[1400px] mx-auto px-5 sm:px-10 pt-28 pb-8 flex flex-col justify-between portrait-glow">
+        
+        <!-- Top Hero Metadata Bar -->
+        <div class="relative z-20 flex items-center justify-between text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-zinc-500 dark:text-zinc-400">
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-zinc-900 dark:bg-white animate-pulse"></span>
+                <span>PERSONAL PORTFOLIO</span>
+            </div>
+            <div class="hidden sm:block tracking-[0.24em]">
+                DEVELOPMENT &nbsp;·&nbsp; NETWORKS &nbsp;·&nbsp; IDEAS
+            </div>
+        </div>
+
+        <!-- Center Stage: Massive Hollow Name + Cutout Portrait + Floating Editorial Blocks -->
+        <div class="relative my-auto py-8 sm:py-12 flex flex-col lg:block items-center justify-center">
+            
+            <!-- Massive Full-Width Outlined Background Typography -->
+            <div class="w-full overflow-hidden flex justify-center items-center lg:absolute lg:inset-x-0 lg:top-[34%] lg:-translate-y-1/2 z-0">
+                <h1 class="hero-outline-text text-[13vw] sm:text-[11.5vw] xl:text-[152px] whitespace-nowrap uppercase text-center">
+                    YASSER YAHYA
+                </h1>
+            </div>
+
+            <!-- Center Cutout Portrait Frame -->
+            <div class="relative z-10 mx-auto w-[250px] sm:w-[320px] md:w-[360px] h-[340px] sm:h-[430px] md:h-[470px] flex items-end justify-center group">
+                <!--
+                    GITHUB PAGES SETUP NOTE:
+                    Save your transparent background cutout photo as "portrait.png" in the same folder as index.html!
+                    If portrait.png is not yet uploaded, a sleek interactive preview/silhouette fallback renders automatically.
+                -->
+                <img 
+                    id="portraitImage"
+                    src="portrait.png" 
+                    alt="Yasser Bin Yahya Portrait" 
+                    class="w-full h-full object-contain object-bottom drop-shadow-[0_20px_35px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-[1.015]"
+                    onerror="this.style.display='none'; document.getElementById('portraitFallback').classList.remove('hidden');"
+                >
+
+                <!-- Sleek Editorial Cutout Silhouette Fallback + Live Preview Uploader -->
+                <div id="portraitFallback" class="hidden w-full h-full flex flex-col items-center justify-end relative">
+                    <svg viewBox="0 0 360 460" class="w-full h-full drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="suitGrad" x1="180" y1="170" x2="180" y2="460" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#222226"/>
+                                <stop offset="65%" stop-color="#141416"/>
+                                <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="skinGrad" x1="180" y1="55" x2="180" y2="175" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2e2e33"/>
+                                <stop offset="100%" stop-color="#1c1c20"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Head & Neck -->
+                        <ellipse cx="180" cy="105" rx="42" ry="52" fill="url(#skinGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                        <path d="M158 148H202V185H158V148Z" fill="url(#skinGrad)"/>
+                        <!-- Tailored Blazer Silhouette -->
+                        <path d="M72 245C76 205 112 182 158 176L180 235L202 176C248 182 284 205 288 245L302 455H58L72 245Z" fill="url(#suitGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                        <!-- Shirt & Tie Accent -->
+                        <path d="M158 176L180 250L202 176H158Z" fill="#18181b"/>
+                        <path d="M175 186H185L189 242L180 254L171 242L175 186Z" fill="#2563eb" fill-opacity="0.65"/>
+                    </svg>
+
+                    <!-- Subtle helper pill to preview local cutout photo immediately -->
+                    <label for="portraitUpload" class="cursor-pointer absolute bottom-6 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-[11px] font-medium text-zinc-200 tracking-wide transition-all flex items-center gap-1.5 shadow-lg">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        <span>Preview portrait.png</span>
+                    </label>
+                    <input id="portraitUpload" type="file" accept="image/*" class="hidden">
+                </div>
+
+                <!-- Bottom Fade Vignette so portrait blends smoothly into dark canvas -->
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#fafafa] dark:from-obsidian to-transparent"></div>
+            </div>
+
+            <!-- Left Editorial Intro & Dual Resume Buttons -->
+            <div class="relative z-20 mt-6 lg:mt-0 lg:absolute lg:left-4 xl:left-8 lg:bottom-8 max-w-xs text-center lg:text-left">
+                <p class="text-[11px] font-medium tracking-[0.2em] uppercase text-zinc-500 dark:text-zinc-400 mb-2.5">
+                    HELLO, I'M YASSER
+                </p>
+                <h2 class="text-xl sm:text-2xl font-medium tracking-tight leading-[1.32] text-zinc-900 dark:text-zinc-100 mb-6">
+                    Netcentric Computing student at UiTM Perlis.
+                </h2>
+
+                <!-- Dual Resume Action Buttons -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                    <button onclick="openResumeModal('general')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0a0a0a] text-white dark:bg-white dark:text-[#0a0a0a] text-xs font-medium hover:opacity-90 transition-all shadow-sm">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>General Résumé</span>
+                    </button>
+
+                    <button onclick="openResumeModal('master')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-[#2a2a2a] bg-white/60 dark:bg-[#121212]/90 hover:border-zinc-500 dark:hover:border-zinc-500 text-zinc-900 dark:text-zinc-200 text-xs font-medium transition-all">
+                        <svg class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span>Master Résumé</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Editorial Credential & Graduation Block -->
+            <div class="relative z-20 mt-6 lg:mt-0 lg:absolute lg:right-4 xl:right-8 lg:bottom-20 max-w-xs text-center lg:text-right">
+                <p class="text-xs font-normal tracking-wide text-zinc-500 dark:text-zinc-400 mb-2">
+                    CGPA 3.87 · Certified Pentester
+                </p>
+                <p class="text-xl sm:text-2xl font-medium tracking-tight leading-[1.32] text-zinc-900 dark:text-zinc-100">
+                    Expected graduation<br class="hidden lg:inline"> June 2027.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Hero Footer Row -->
+        <div class="relative z-20 pt-6 flex items-end justify-between gap-4">
+            <div class="text-left">
+                <p class="text-[10px] font-medium tracking-[0.2em] uppercase text-zinc-500 dark:text-zinc-500">
+                    NETCENTRIC COMPUTING
+                </p>
+                <p class="text-xs font-medium text-zinc-800 dark:text-zinc-200 mt-0.5">
+                    UiTM Perlis
+                </p>
+            </div>
+
+            <a href="#work" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-zinc-300 dark:border-[#242424] bg-white/70 dark:bg-[#111111]/80 hover:border-zinc-500 dark:hover:border-zinc-500 text-[10px] font-medium tracking-[0.2em] uppercase text-zinc-600 dark:text-zinc-300 transition-all">
+                <span>SCROLL TO EXPLORE</span>
+                <span class="w-4 h-4 rounded-full border border-zinc-400 dark:border-zinc-600 flex items-center justify-center text-[10px]">↓</span>
+            </a>
+
+            <div class="text-right hidden sm:block">
+                <p class="text-[10px] font-medium tracking-[0.2em] uppercase text-zinc-500 dark:text-zinc-500">
+                    PORTFOLIO / 01
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN EDITORIAL CONTENT SECTIONS -->
+    <main class="max-w-5xl mx-auto px-5 sm:px-8 divide-y divide-zinc-200 dark:divide-hairline">
+
+        <!-- 01. WORK / SELECTED PROJECTS -->
+        <section id="work" class="py-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-zinc-500 mb-2">
+                        01 / SELECTED WORK
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+                        Featured Projects & Systems
+                    </h2>
+                </div>
+
+                <!-- Filter Pills -->
+                <div id="projectFilters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="proj-filter active px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#0a0a0a] text-white dark:bg-white dark:text-[#0a0a0a] transition-all">
+                        All
+                    </button>
+                    <button data-filter="fullstack" class="proj-filter px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-300 dark:border-hairline text-zinc-600 dark:text-zinc-400 hover:border-zinc-500 transition-all">
+                        Full-Stack
+                    </button>
+                    <button data-filter="networking" class="proj-filter px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-300 dark:border-hairline text-zinc-600 dark:text-zinc-400 hover:border-zinc-500 transition-all">
+                        Networking & Security
+                    </button>
+                    <button data-filter="ai" class="proj-filter px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-300 dark:border-hairline text-zinc-600 dark:text-zinc-400 hover:border-zinc-500 transition-all">
+                        AI & Web
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projectsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- 02. WHAT I CAN DO (CAPABILITIES & STACK) -->
+        <section id="skills" class="py-24">
+            <div class="mb-12">
+                <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-zinc-500 mb-2">
+                    02 / WHAT I CAN DO
+                </p>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+                    Capabilities & Technical Domain
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pillar 1 -->
+                <div class="p-7 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface hover:border-zinc-400 dark:hover:border-hairlineHover transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-medium tracking-[0.18em] uppercase text-zinc-400">01</span>
+                        <span class="text-xs text-zinc-500">Infrastructure</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-zinc-900 dark:text-white mb-2.5">
+                        Netcentric & Network Engineering
+                    </h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                        Designing multi-tier enterprise network topologies, configuring VLAN segmentation and IPv4 subnetting, and diagnosing mission-critical server and network bottlenecks.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">TCP/IP · DNS · DHCP</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">VLANs & Routing</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Enterprise Troubleshooting</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Windows / macOS / Linux</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="p-7 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface hover:border-zinc-400 dark:hover:border-hairlineHover transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-medium tracking-[0.18em] uppercase text-zinc-400">02</span>
+                        <span class="text-xs text-zinc-500">Offensive & Defensive</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-zinc-900 dark:text-white mb-2.5">
+                        Cybersecurity & Penetration Testing
+                    </h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                        Certified Penetration Tester trained in structured vulnerability assessment, ethical hacking methodologies, secure authentication flows, and database row-level security.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Vulnerability Assessment</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Ethical Hacking</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Row-Level Security</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Open Banking Consent</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="p-7 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface hover:border-zinc-400 dark:hover:border-hairlineHover transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-medium tracking-[0.18em] uppercase text-zinc-400">03</span>
+                        <span class="text-xs text-zinc-500">Software Engineering</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-zinc-900 dark:text-white mb-2.5">
+                        Full-Stack & Mobile Development
+                    </h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                        Building responsive web applications and cross-platform Android/mobile clients backed by real-time cloud databases, push notifications, and automated CI/CD pipelines.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Flutter · Dart</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">React · Vite</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Python · Java · C++ · SQL</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Supabase · Firebase</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="p-7 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface hover:border-zinc-400 dark:hover:border-hairlineHover transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-medium tracking-[0.18em] uppercase text-zinc-400">04</span>
+                        <span class="text-xs text-zinc-500">Automation & Intelligent Workflows</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-zinc-900 dark:text-white mb-2.5">
+                        AI Agents & Prompt Engineering
+                    </h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                        Engineering structured prompt workflows and autonomous commerce agents that automate customer discovery, storefront operations, and developer productivity.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">AI Prompt Engineering</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Autonomous AI Agents</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">GitHub Actions CI/CD</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">Cursor IDE · Git</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. ABOUT & EDUCATION -->
+        <section id="about" class="py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-6">
+                    <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-zinc-500 mb-2">
+                        03 / ABOUT
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white mb-6">
+                        Connecting Systems, Securing Platforms, Leading Communities.
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        <p>
+                            I am a Bachelor of Computer Science (Hons.) Netcentric Computing student at <span class="text-zinc-900 dark:text-zinc-200 font-medium">Universiti Teknologi MARA (UiTM) Arau, Perlis</span>, maintaining a <span class="text-zinc-900 dark:text-zinc-200 font-medium">3.87 CGPA</span> after graduating with a Diploma in Computer Science (3.72 CGPA, MUET Band 4.5) from UiTM Tapah.
+                        </p>
+                        <p>
+                            My technical foundation combines hands-on enterprise system engineering—troubleshooting production environments for major banking institutions like <span class="text-zinc-900 dark:text-zinc-200 font-medium">AmBank</span>—with full-stack software development and offensive security testing.
+                        </p>
+                        <p>
+                            Beyond engineering, I founded and lead the <span class="text-zinc-900 dark:text-zinc-200 font-medium">NORTH FLOW Running Club</span>, represented UiTM in international exchange & SULAM programs across <span class="text-zinc-900 dark:text-zinc-200 font-medium">Thailand and the Philippines</span>, and communicate fluently in English and Malay alongside intermediate Mandarin.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Education & Community Cards -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="p-6 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface">
+                        <div class="flex items-start justify-between gap-4 mb-1.5">
+                            <h3 class="font-semibold text-zinc-900 dark:text-white">
+                                Bachelor of Computer Science (Hons.) Netcentric Computing
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-900 text-white dark:bg-white dark:text-black shrink-0">
+                                CGPA 3.87
+                            </span>
+                        </div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400">Universiti Teknologi MARA (UiTM), Arau, Perlis</p>
+                        <p class="text-xs text-zinc-500 mt-2">March 2025 – June 2027 (Expected)</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface">
+                        <div class="flex items-start justify-between gap-4 mb-1.5">
+                            <h3 class="font-semibold text-zinc-900 dark:text-white">
+                                Diploma in Computer Science
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-zinc-300 dark:border-hairline text-zinc-700 dark:text-zinc-300 shrink-0">
+                                CGPA 3.72
+                            </span>
+                        </div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400">Universiti Teknologi MARA (UiTM), Tapah</p>
+                        <div class="flex items-center justify-between text-xs text-zinc-500 mt-2">
+                            <span>October 2022 – February 2025</span>
+                            <span>MUET: Band 4.5</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface">
+                        <div class="flex items-start justify-between gap-4 mb-1.5">
+                            <h3 class="font-semibold text-zinc-900 dark:text-white">
+                                Leadership & Cross-Cultural Service
+                            </h3>
+                            <span class="text-xs text-zinc-500 shrink-0">2023 – 2026</span>
+                        </div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Founder of <span class="text-zinc-900 dark:text-zinc-200">NORTH FLOW Running Club</span>; International Exchange & SULAM Delegate in Thailand (Bahasa Melayu–Thai linguistic exchange) and Holy Cross of Davao College, Philippines.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. AWARDS & CERTIFICATIONS -->
+        <section id="awards" class="py-24">
+            <div class="mb-12">
+                <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-zinc-500 mb-2">
+                    04 / RECOGNITION & CREDENTIALS
+                </p>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+                    Awards & Certifications
+                </h2>
+            </div>
+
+            <div class="divide-y divide-zinc-200 dark:divide-hairline border-y border-zinc-200 dark:border-hairline">
+                <!-- Row 1 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-zinc-100/60 dark:hover:bg-white/[0.02] px-3 transition-colors">
+                    <div>
+                        <h3 class="text-base font-medium text-zinc-900 dark:text-white">Certified Penetration Tester</h3>
+                        <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Global ACE Certification — 2-Month Intensive Vulnerability Assessment & Ethical Hacking</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider uppercase text-zinc-500 shrink-0">July 2026</span>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-zinc-100/60 dark:hover:bg-white/[0.02] px-3 transition-colors">
+                    <div>
+                        <h3 class="text-base font-medium text-zinc-900 dark:text-white">2026 NASA Space Apps Challenge — Galactic Problem Solver</h3>
+                        <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Built A.R.E.S. Tactical EVA Navigator layering Martian surface telemetry & Jezero Crater maps</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider uppercase text-zinc-500 shrink-0">Nov 2026</span>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-zinc-100/60 dark:hover:bg-white/[0.02] px-3 transition-colors">
+                    <div>
+                        <h3 class="text-base font-medium text-zinc-900 dark:text-white">Krifth Hackathon 2026</h3>
+                        <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Built Agentic Commerce Storefront Themes & AI Agents (Team Lobster Snipers • Cert: KRF-HK26-51671)</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider uppercase text-zinc-500 shrink-0">Nov 2026</span>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-zinc-100/60 dark:hover:bg-white/[0.02] px-3 transition-colors">
+                    <div>
+                        <h3 class="text-base font-medium text-zinc-900 dark:text-white">KITA FM Malaysia Book of Records Campaign</h3>
+                        <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Longest Cumulative Distance Covered in an Outdoor Running Campaign</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider uppercase text-zinc-500 shrink-0">2026</span>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-zinc-100/60 dark:hover:bg-white/[0.02] px-3 transition-colors">
+                    <div>
+                        <h3 class="text-base font-medium text-zinc-900 dark:text-white">Universiti Malaya Start-Up Investor Challenge 2025</h3>
+                        <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Pitched an innovative tech startup concept and scalable business model to venture capitalists</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider uppercase text-zinc-500 shrink-0">Dec 2025</span>
+                </div>
+
+                <!-- Row 6 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-zinc-100/60 dark:hover:bg-white/[0.02] px-3 transition-colors">
+                    <div>
+                        <h3 class="text-base font-medium text-zinc-900 dark:text-white">PayHack 2024 Open Finance Hackathon</h3>
+                        <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Developed a consent-based Open Finance account linking and cross-platform payment solution</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider uppercase text-zinc-500 shrink-0">Dec 2024</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. EXPERIENCE TIMELINE -->
+        <section id="experience" class="py-24">
+            <div class="mb-12">
+                <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-zinc-500 mb-2">
+                    05 / EXPERIENCE
+                </p>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+                    Industry Experience
+                </h2>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Role 1 -->
+                <div class="p-7 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-xl font-semibold text-zinc-900 dark:text-white">System Engineer Intern</h3>
+                            <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Beyond2U Sdn Bhd</p>
+                        </div>
+                        <span class="text-xs font-medium tracking-wider uppercase px-3 py-1 rounded-full border border-zinc-200 dark:border-hairline text-zinc-600 dark:text-zinc-300 w-fit">
+                            Sept 2024 – Feb 2025
+                        </span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed list-disc list-inside">
+                        <li>Diagnosed and resolved critical system, network, and application incidents for major enterprise financial clients, including <span class="text-zinc-900 dark:text-zinc-200 font-medium">AmBank</span> and regional banking partners.</li>
+                        <li>Collaborated with cross-functional infrastructure teams to maintain high platform availability, root-cause documentation, and SLA compliance.</li>
+                    </ul>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="p-7 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-xl font-semibold text-zinc-900 dark:text-white">TikTok Live Host</h3>
+                            <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Husmat Furniture Sdn Bhd</p>
+                        </div>
+                        <span class="text-xs font-medium tracking-wider uppercase px-3 py-1 rounded-full border border-zinc-200 dark:border-hairline text-zinc-600 dark:text-zinc-300 w-fit">
+                            March 2026
+                        </span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed list-disc list-inside">
+                        <li>Hosted daily interactive live-streaming sessions showcasing Husmat Furniture's product catalogue, driving audience engagement and addressing real-time viewer inquiries.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. LET'S TALK / CONTACT -->
+        <section id="contact" class="py-24">
+            <div class="p-8 sm:p-12 rounded-3xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div class="max-w-xl">
+                    <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-zinc-500 mb-2">
+                        06 / LET'S TALK
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white mb-3">
+                        Open for Industrial Internship & Collaborations.
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Based in Bandar Seri Putra, Selangor & UiTM Arau, Perlis. Reach out for Software Engineering, Netcentric Infrastructure, Cybersecurity, or AI Engineering opportunities.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-3 w-full lg:w-auto shrink-0">
+                    <button id="copyEmailBtn" class="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-[#0a0a0a] text-white dark:bg-white dark:text-[#0a0a0a] text-xs sm:text-sm font-medium hover:opacity-90 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span id="copyEmailLabel">yasseryahya7107@gmail.com</span>
+                    </button>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <a href="tel:+601117600892" class="px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-hairline text-center text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 transition-colors">
+                            Call
+                        </a>
+                        <a href="https://www.linkedin.com/in/yasseryahya" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-hairline text-center text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 transition-colors">
+                            LinkedIn ↗
+                        </a>
+                        <a href="https://github.com/Ac-Ey" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-hairline text-center text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 transition-colors">
+                            GitHub ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="border-t border-zinc-200 dark:border-hairline py-8 px-5 sm:px-8">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>© 2026 Yasser Bin Yahya. All rights reserved.</p>
+            <p class="tracking-wider uppercase text-[11px]">Netcentric Computing · UiTM Perlis</p>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="relative w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-[#2a2a2a] bg-white dark:bg-[#111111] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <p id="modalMeta" class="text-[11px] font-medium tracking-[0.2em] uppercase text-zinc-500"></p>
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-white mt-1"></h3>
+                </div>
+                <button id="closeProjectModal" aria-label="Close modal" class="w-9 h-9 rounded-xl border border-zinc-200 dark:border-[#2a2a2a] flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <div id="modalTags" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+            <p id="modalSummary" class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-5"></p>
+
+            <div class="p-5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.06]">
+                <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-900 dark:text-zinc-200 mb-3">
+                    Architecture & Key Contributions
+                </h4>
+                <ul id="modalBullets" class="space-y-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 list-disc list-inside"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESUME PREVIEW MODAL (General & Master Resume) -->
+    <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="relative w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-[#2a2a2a] bg-white dark:bg-[#111111] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-hairline mb-5">
+                <div>
+                    <p id="resumeBadge" class="text-[11px] font-medium tracking-[0.2em] uppercase text-zinc-500"></p>
+                    <h3 id="resumeHeading" class="text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-white mt-1"></h3>
+                </div>
+                <button id="closeResumeModal" aria-label="Close resume modal" class="w-9 h-9 rounded-xl border border-zinc-200 dark:border-[#2a2a2a] flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <div id="resumeBody" class="space-y-4 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed"></div>
+
+            <div class="mt-6 pt-4 border-t border-zinc-200 dark:border-hairline flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-zinc-500">Ready for GitHub Pages: links directly to <code class="text-zinc-300">Resume_Yasser.pdf</code></span>
+                <a href="Resume_Yasser.pdf" download="Resume_Yasser_Bin_Yahya.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0a0a0a] text-white dark:bg-white dark:text-[#0a0a0a] text-xs font-medium hover:opacity-90 transition-all">
+                    <span>Download PDF File</span>
+                    <span>↓</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Structured Project Data
+        const projectList = [
+            {
+                id: 'cella',
+                title: 'Cella — Full-Stack Campus Safety System',
+                meta: 'Final Year Project · UiTM Perlis',
+                category: 'fullstack',
+                tags: ['Flutter', 'Flutter Web', 'Supabase', 'PostgreSQL', 'FCM'],
+                summary: 'A full-stack campus safety reporting ecosystem built for Universiti Teknologi MARA (UiTM) Perlis, pairing a cross-platform mobile application for students/staff with a real-time web dispatch console (campus_safety_admin) for auxiliary police.',
+                bullets: [
+                    'Implemented live geofence boundary monitoring and automated loitering detection across campus zones.',
+                    'Integrated Firebase Cloud Messaging (FCM) for instant SOS emergency alerts and background dispatch notifications.',
+                    'Engineered PostgreSQL tables and Row-Level Security (RLS) policies in Supabase supporting anonymous incident submissions.',
+                    'Packaged and distributed v1.0.0 and v1.0.1 production Android APK builds.'
+                ]
+            },
+            {
+                id: 'ares',
+                title: 'A.R.E.S. Tactical EVA Navigator',
+                meta: '2026 NASA Space Apps Challenge · Galactic Problem Solver',
+                category: 'ai',
+                tags: ['React', 'Vite', 'GitHub Actions', 'Vercel'],
+                summary: 'An interactive Martian surface exploration planner that layers multi-mission orbital imagery and Jezero Crater topographic datasets to support human Extra-Vehicular Activity (EVA) route planning.',
+                bullets: [
+                    'Built an interactive Helmet Visor HUD interface displaying simulated Portable Life Support System (PLSS) suit telemetry.',
+                    'Layered multi-spectral Martian terrain maps for hazard avoidance and surface mission navigation.',
+                    'Configured automated CI/CD pipelines using GitHub Actions and Vercel for continuous production deployment.'
+                ]
+            },
+            {
+                id: 'krifth',
+                title: 'Krifth Agentic Commerce & AI Agents',
+                meta: 'Krifth Hackathon 2026 · Team Lobster Snipers',
+                category: 'ai',
+                tags: ['AI Agents', 'Agentic Commerce', 'Storefront Themes'],
+                summary: 'Designed and built custom storefront themes alongside autonomous AI shopping agents for small brands on Krifth\'s agentic commerce platform.',
+                bullets: [
+                    'Engineered autonomous AI agents capable of product discovery assistance, natural-language Q&A, and checkout guidance.',
+                    'Developed responsive storefront themes tailored for small businesses on Krifth\'s platform.',
+                    'Awarded official Krifth Hackathon 2026 Certification (Cert No: KRF-HK26-51671).'
+                ]
+            },
+            {
+                id: 'hospital-net',
+                title: 'Enterprise Branch Hospital Network Architecture',
+                meta: 'ITT550 Network Design · Infrastructure Case Study',
+                category: 'networking',
+                tags: ['Network Topology', 'VLANs', 'TCP/IP', 'Subnetting'],
+                summary: 'Architected end-to-end logical and physical network topologies, VLAN segmentation, and hardware specifications for a four-story branch hospital.',
+                bullets: [
+                    'Segmented clinical systems, administrative workstations, guest Wi-Fi, and medical IoT devices with strict VLAN and ACL isolation.',
+                    'Designed VLSM IPv4 addressing schemes and redundant core/distribution switching to eliminate single points of failure.'
+                ]
+            },
+            {
+                id: 'payhack',
+                title: 'Open Finance Consent-Driven Banking Prototype',
+                meta: 'PayHack 2024 · Open Finance Hackathon',
+                category: 'networking',
+                tags: ['Open Banking APIs', 'Security', 'FinTech'],
+                summary: 'Developed a consent-based Open Finance solution enabling secure multi-bank account linking, personal financial tracking, and cross-platform payments.',
+                bullets: [
+                    'Implemented granular user consent controls for third-party account authorization and instant revocation.',
+                    'Aggregated multi-institution financial telemetry into a unified, user-controlled dashboard.'
+                ]
+            }
+        ];
+
+        // Render Project Cards
+        const projectsContainer = document.getElementById('projectsContainer');
+        function renderProjects(filter = 'all') {
+            const visible = filter === 'all' ? projectList : projectList.filter(p => p.category === filter);
+            projectsContainer.innerHTML = visible.map(proj => `
+                <article onclick="openProjectModal('${proj.id}')" class="group cursor-pointer p-7 rounded-2xl border border-zinc-200 dark:border-hairline bg-white dark:bg-surface hover:border-zinc-400 dark:hover:border-hairlineHover transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-medium tracking-[0.14em] uppercase text-zinc-500">${proj.meta}</span>
+                            <span class="text-xs text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-zinc-900 dark:text-white mb-2.5 group-hover:opacity-90">
+                            ${proj.title}
+                        </h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
+                            ${proj.summary}
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-100 dark:border-white/[0.06]">
+                        ${proj.tags.map(t => `
+                            <span class="px-2.5 py-1 rounded-md text-[11px] bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300">
+                                ${t}
+                            </span>
+                        `).join('')}
+                    </div>
+                </article>
+            `).join('');
+        }
+        renderProjects();
+
+        // Filter Buttons
+        const filterButtons = document.querySelectorAll('.proj-filter');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-[#0a0a0a]', 'text-white', 'dark:bg-white', 'dark:text-[#0a0a0a]');
+                    b.classList.add('border', 'border-zinc-300', 'dark:border-hairline', 'text-zinc-600', 'dark:text-zinc-400');
+                });
+                btn.classList.remove('border', 'border-zinc-300', 'dark:border-hairline', 'text-zinc-600', 'dark:text-zinc-400');
+                btn.classList.add('bg-[#0a0a0a]', 'text-white', 'dark:bg-white', 'dark:text-[#0a0a0a]');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // Project Detail Modal
+        const projectModal = document.getElementById('projectModal');
+        function openProjectModal(id) {
+            const p = projectList.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('modalMeta').textContent = p.meta;
+            document.getElementById('modalTitle').textContent = p.title;
+            document.getElementById('modalSummary').textContent = p.summary;
+            document.getElementById('modalTags').innerHTML = p.tags.map(t => `
+                <span class="px-2.5 py-1 rounded-md text-xs bg-zinc-100 dark:bg-white/[0.06] text-zinc-800 dark:text-zinc-200">${t}</span>
+            `).join('');
+            document.getElementById('modalBullets').innerHTML = p.bullets.map(b => `<li>${b}</li>`).join('');
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('closeProjectModal').addEventListener('click', closeProjectModal);
+        projectModal.addEventListener('click', e => { if (e.target === projectModal) closeProjectModal(); });
+
+        // Dual Resume Modal (General vs Master Resume)
+        const resumeModal = document.getElementById('resumeModal');
+        function openResumeModal(type) {
+            const badge = document.getElementById('resumeBadge');
+            const heading = document.getElementById('resumeHeading');
+            const body = document.getElementById('resumeBody');
+
+            if (type === 'general') {
+                badge.textContent = 'CONCISE 1-PAGE PROFILE';
+                heading.textContent = 'General Résumé — Yasser Bin Yahya';
+                body.innerHTML = `
+                    <p><strong class="text-zinc-900 dark:text-white">Education:</strong> BSc (Hons.) Netcentric Computing, UiTM Arau (CGPA: 3.87) • Diploma in Computer Science, UiTM Tapah (CGPA: 3.72, MUET Band 4.5).</p>
+                    <p><strong class="text-zinc-900 dark:text-white">Experience:</strong> System Engineer Intern at Beyond2U Sdn Bhd (Enterprise & network support for AmBank); TikTok Live Host at Husmat Furniture Sdn Bhd.</p>
+                    <p><strong class="text-zinc-900 dark:text-white">Key Credentials:</strong> Certified Penetration Tester (Global ACE), 2026 NASA Space Apps Galactic Problem Solver, Krifth Hackathon 2026, PayHack 2024.</p>
+                    <p><strong class="text-zinc-900 dark:text-white">Core Stack:</strong> Python, Java, C++, Dart/Flutter, React, SQL (PostgreSQL/MySQL), TCP/IP Networking, Penetration Testing, AI Prompt Engineering.</p>
+                `;
+            } else {
+                badge.textContent = 'COMPREHENSIVE TECHNICAL CV';
+                heading.textContent = 'Master Résumé — Full Engineering & Leadership Dossier';
+                body.innerHTML = `
+                    <p><strong class="text-zinc-900 dark:text-white">Academic & Research:</strong> Final Year Project — <em>Cella</em> (Full-Stack Campus Safety Mobile & Web Dispatch System using Flutter, Supabase & FCM); ITT550 Enterprise Hospital Network Architecture.</p>
+                    <p><strong class="text-zinc-900 dark:text-white">Competitions & Hackathons:</strong> 2026 NASA Space Apps Challenge (A.R.E.S. EVA Navigator), Krifth Hackathon 2026 (Agentic Commerce & AI Agents), UM Start-Up Investor Challenge 2025, PayHack 2024 Open Finance Hackathon.</p>
+                    <p><strong class="text-zinc-900 dark:text-white">Leadership & Global Engagement:</strong> Founder & Lead of NORTH FLOW Running Club; KITA FM Malaysia Book of Records Campaign 2026; International Exchange & SULAM Delegate (Thailand & Holy Cross of Davao College, Philippines).</p>
+                    <p><strong class="text-zinc-900 dark:text-white">Academic Referees:</strong> Ts. Rashidah Binti Ramle (Senior Lecturer, FSKM UiTM Arau) & Siti Sarah Binti Md Ilyas (Lecturer, FSKM UiTM Arau).</p>
+                `;
+            }
+
+            resumeModal.classList.remove('hidden');
+            resumeModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeResumeModal() {
+            resumeModal.classList.add('hidden');
+            resumeModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('closeResumeModal').addEventListener('click', closeResumeModal);
+        resumeModal.addEventListener('click', e => { if (e.target === resumeModal) closeResumeModal(); });
+
+        // Escape key closes active modal
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeResumeModal();
+            }
+        });
+
+        // Theme Toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Mobile Drawer Toggle
+        const mobileNavBtn = document.getElementById('mobileNavBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        mobileNavBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+        });
+
+        // Live Portrait Cutout Uploader (for instant preview before pushing portrait.png to GitHub)
+        const portraitUpload = document.getElementById('portraitUpload');
+        const portraitImage = document.getElementById('portraitImage');
+        const portraitFallback = document.getElementById('portraitFallback');
+        if (portraitUpload) {
+            portraitUpload.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    portraitImage.src = ev.target.result;
+                    portraitImage.style.display = 'block';
+                    portraitFallback.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // One-Click Copy Email
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const copyEmailLabel = document.getElementById('copyEmailLabel');
+        copyEmailBtn.addEventListener('click', () => {
+            const email = 'yasseryahya7107@gmail.com';
+            const input = document.createElement('input');
+            input.value = email;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            copyEmailLabel.textContent = 'Copied to clipboard!';
+            setTimeout(() => { copyEmailLabel.textContent = email; }, 2200);
+        });
+    </script>
+</body>
+</html>
